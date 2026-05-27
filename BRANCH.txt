@@ -1,0 +1,60 @@
+Branch#show ip interface brief
+Interface                  IP-Address      OK? Method Status                Protocol
+GigabitEthernet0/0         192.168.12.1    YES manual up                    up
+GigabitEthernet0/1         192.168.13.1    YES manual up                    up
+GigabitEthernet0/2         192.168.14.1    YES manual up                    up
+GigabitEthernet0/3         unassigned      YES unset  administratively down down
+
+Branch#show ip eigrp neighbors
+EIGRP-IPv4 Neighbors for AS(10)
+H   Address                 Interface              Hold Uptime   SRTT   RTO  Q  Seq
+                                                   (sec)         (ms)       Cnt Num
+2   192.168.14.4            Gi0/2                    12 00:27:35    9   594  0  11
+1   192.168.13.3            Gi0/1                    12 00:28:39    9   100  0  12
+0   192.168.12.2            Gi0/0                    14 00:30:01    6   246  0  18
+
+Branch#show ip route eigrp
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2
+       i - IS-IS, su - IS-IS summary, L1 - IS-IS level-1, L2 - IS-IS level-2
+       ia - IS-IS inter area, * - candidate default, U - per-user static route
+       o - ODR, P - periodic downloaded static route, H - NHRP, l - LISP
+       a - application route
+       + - replicated route, % - next hop override, p - overrides from PfR
+
+Gateway of last resort is not set
+
+      10.0.0.0/24 is subnetted, 1 subnets
+D        10.0.0.0 [90/131072] via 192.168.13.3, 00:25:28, GigabitEthernet0/1
+D     192.168.25.0/24 [90/3328] via 192.168.13.3, 00:25:40, GigabitEthernet0/1
+D     192.168.35.0/24 [90/3072] via 192.168.13.3, 00:25:40, GigabitEthernet0/1
+D     192.168.45.0/24 [90/3328] via 192.168.13.3, 00:25:40, GigabitEthernet0/1
+
+Branch#show ip eigrp topology
+EIGRP-IPv4 Topology Table for AS(10)/ID(192.168.14.1)
+Codes: P - Passive, A - Active, U - Update, Q - Query, R - Reply,
+       r - reply Status, s - sia Status
+
+P 192.168.25.0/24, 1 successors, FD is 3328
+        via 192.168.13.3 (3328/3072), GigabitEthernet0/1
+        via 192.168.14.4 (11520512/3072), GigabitEthernet0/2
+        via 192.168.12.2 (4778752/2816), GigabitEthernet0/0
+P 192.168.35.0/24, 1 successors, FD is 3072
+        via 192.168.13.3 (3072/2816), GigabitEthernet0/1
+P 192.168.12.0/24, 1 successors, FD is 4778496
+        via Connected, GigabitEthernet0/0
+P 192.168.45.0/24, 1 successors, FD is 3328
+        via 192.168.13.3 (3328/3072), GigabitEthernet0/1
+        via 192.168.12.2 (4779008/3072), GigabitEthernet0/0
+        via 192.168.14.4 (11520256/2816), GigabitEthernet0/2
+P 10.0.0.0/24, 1 successors, FD is 131072
+        via 192.168.13.3 (131072/130816), GigabitEthernet0/1
+        via 192.168.14.4 (11648256/130816), GigabitEthernet0/2
+        via 192.168.12.2 (4906752/130816), GigabitEthernet0/0
+P 192.168.13.0/24, 1 successors, FD is 2816
+        via Connected, GigabitEthernet0/1
+P 192.168.14.0/24, 1 successors, FD is 11520000
+        via Connected, GigabitEthernet0/2
+

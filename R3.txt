@@ -1,0 +1,179 @@
+R3#show running-config
+Building configuration...
+
+Current configuration : 3037 bytes
+!
+! Last configuration change at 14:16:22 UTC Tue May 26 2026
+!
+version 15.8
+service timestamps debug datetime msec
+service timestamps log datetime msec
+no service password-encryption
+!
+hostname R3
+!
+boot-start-marker
+boot-end-marker
+!
+!
+!
+no aaa new-model
+!
+!
+!
+mmi polling-interval 60
+no mmi auto-configure
+no mmi pvc
+mmi snmp-timeout 180
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+no ip domain lookup
+ip cef
+no ipv6 cef
+!
+multilink bundle-name authenticated
+!
+!
+!
+!
+!
+redundancy
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+interface GigabitEthernet0/0
+ ip address 192.168.13.3 255.255.255.0
+ duplex auto
+ speed auto
+ media-type rj45
+!
+interface GigabitEthernet0/1
+ ip address 192.168.35.3 255.255.255.0
+ duplex auto
+ speed auto
+ media-type rj45
+!
+interface GigabitEthernet0/2
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+ media-type rj45
+!
+interface GigabitEthernet0/3
+ no ip address
+ shutdown
+ duplex auto
+ speed auto
+ media-type rj45
+!
+!
+router eigrp 10
+ network 192.168.13.0
+ network 192.168.35.0
+!
+ip forward-protocol nd
+!
+!
+no ip http server
+no ip http secure-server
+!
+ipv6 ioam timestamp
+!
+!
+!
+control-plane
+!
+banner exec ^C
+**************************************************************************
+* IOSv is strictly limited to use for evaluation, demonstration and IOS  *
+* education. IOSv is provided as-is and is not supported by Cisco's      *
+* Technical Advisory Center. Any use or disclosure, in whole or in part, *
+* of the IOSv Software or Documentation to any third party for any       *
+* purposes is expressly prohibited except as otherwise authorized by     *
+* Cisco in writing.                                                      *
+**************************************************************************^C
+banner incoming ^C
+**************************************************************************
+* IOSv is strictly limited to use for evaluation, demonstration and IOS  *
+* education. IOSv is provided as-is and is not supported by Cisco's      *
+* Technical Advisory Center. Any use or disclosure, in whole or in part, *
+* of the IOSv Software or Documentation to any third party for any       *
+* purposes is expressly prohibited except as otherwise authorized by     *
+* Cisco in writing.                                                      *
+**************************************************************************^C
+banner login ^C
+**************************************************************************
+* IOSv is strictly limited to use for evaluation, demonstration and IOS  *
+* education. IOSv is provided as-is and is not supported by Cisco's      *
+* Technical Advisory Center. Any use or disclosure, in whole or in part, *
+* of the IOSv Software or Documentation to any third party for any       *
+* purposes is expressly prohibited except as otherwise authorized by     *
+* Cisco in writing.                                                      *
+**************************************************************************^C
+!
+line con 0
+line aux 0
+line vty 0 4
+ login
+ transport input none
+!
+no scheduler allocate
+!
+end
+
+R3#show ip int brief
+Interface                  IP-Address      OK? Method Status                Protocol
+GigabitEthernet0/0         192.168.13.3    YES manual up                    up  
+GigabitEthernet0/1         192.168.35.3    YES manual up                    up  
+GigabitEthernet0/2         unassigned      YES unset  administratively down down
+GigabitEthernet0/3         unassigned      YES unset  administratively down down
+
+R3#show ip eigrp neighbors
+EIGRP-IPv4 Neighbors for AS(10)
+H   Address                 Interface              Hold Uptime   SRTT   RTO  Q  Seq
+                                                   (sec)         (ms)       Cnt Num
+1   192.168.35.5            Gi0/1                    14 00:43:39   10   100  0  17
+0   192.168.13.1            Gi0/0                    11 00:46:26   10   100  0  24
+
+R3#show ip eigrp topology
+EIGRP-IPv4 Topology Table for AS(10)/ID(192.168.35.3)
+Codes: P - Passive, A - Active, U - Update, Q - Query, R - Reply,
+       r - reply Status, s - sia Status
+
+P 192.168.25.0/24, 1 successors, FD is 3072
+        via 192.168.35.5 (3072/2816), GigabitEthernet0/1
+P 192.168.35.0/24, 1 successors, FD is 2816
+        via Connected, GigabitEthernet0/1
+P 192.168.12.0/24, 1 successors, FD is 4778752
+        via 192.168.13.1 (4778752/4778496), GigabitEthernet0/0
+P 192.168.45.0/24, 1 successors, FD is 3072
+        via 192.168.35.5 (3072/2816), GigabitEthernet0/1
+P 10.0.0.0/24, 1 successors, FD is 130816
+        via 192.168.35.5 (130816/128256), GigabitEthernet0/1
+P 192.168.13.0/24, 1 successors, FD is 2816
+        via Connected, GigabitEthernet0/0
+P 192.168.14.0/24, 1 successors, FD is 11520256
+        via 192.168.13.1 (11520256/11520000), GigabitEthernet0/0
+

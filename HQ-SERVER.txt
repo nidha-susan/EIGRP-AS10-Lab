@@ -1,0 +1,205 @@
+HQ-SERVER#show running-config
+Building configuration...
+
+Current configuration : 3155 bytes
+!
+! Last configuration change at 14:19:30 UTC Tue May 26 2026
+!
+version 15.8
+service timestamps debug datetime msec
+service timestamps log datetime msec
+no service password-encryption
+!
+hostname HQ-SERVER
+!
+boot-start-marker
+boot-end-marker
+!
+!
+!
+no aaa new-model
+!
+!
+!
+mmi polling-interval 60
+no mmi auto-configure
+no mmi pvc
+mmi snmp-timeout 180
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+no ip domain lookup
+ip cef
+no ipv6 cef
+!
+multilink bundle-name authenticated
+!
+!
+!
+!
+!
+redundancy
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+!
+interface Loopback1
+ ip address 10.0.0.1 255.255.255.0
+!
+interface GigabitEthernet0/0
+ ip address 192.168.25.5 255.255.255.0
+ duplex auto
+ speed auto
+ media-type rj45
+!
+interface GigabitEthernet0/1
+ ip address 192.168.35.5 255.255.255.0
+ duplex auto
+ speed auto
+ media-type rj45
+!
+interface GigabitEthernet0/2
+ ip address 192.168.45.5 255.255.255.0
+ duplex auto
+ speed auto
+ media-type rj45
+!
+interface GigabitEthernet0/3
+ no ip address
+ duplex auto
+ speed auto
+ media-type rj45
+!
+!
+router eigrp 10
+ network 10.0.0.0 0.0.0.255
+ network 192.168.25.0
+ network 192.168.35.0
+ network 192.168.45.0
+!
+ip forward-protocol nd
+!
+!
+no ip http server
+no ip http secure-server
+!
+ipv6 ioam timestamp
+!
+!
+!
+control-plane
+!
+banner exec ^C
+**************************************************************************
+* IOSv is strictly limited to use for evaluation, demonstration and IOS  *
+* education. IOSv is provided as-is and is not supported by Cisco's      *
+* Technical Advisory Center. Any use or disclosure, in whole or in part, *
+* of the IOSv Software or Documentation to any third party for any       *
+* purposes is expressly prohibited except as otherwise authorized by     *
+* Cisco in writing.                                                      *
+**************************************************************************^C
+banner incoming ^C
+**************************************************************************
+* IOSv is strictly limited to use for evaluation, demonstration and IOS  *
+* education. IOSv is provided as-is and is not supported by Cisco's      *
+* Technical Advisory Center. Any use or disclosure, in whole or in part, *
+* of the IOSv Software or Documentation to any third party for any       *
+* purposes is expressly prohibited except as otherwise authorized by     *
+* Cisco in writing.                                                      *
+**************************************************************************^C
+banner login ^C
+**************************************************************************
+* IOSv is strictly limited to use for evaluation, demonstration and IOS  *
+* education. IOSv is provided as-is and is not supported by Cisco's      *
+* Technical Advisory Center. Any use or disclosure, in whole or in part, *
+* of the IOSv Software or Documentation to any third party for any       *
+* purposes is expressly prohibited except as otherwise authorized by     *
+* Cisco in writing.                                                      *
+**************************************************************************^C
+!
+line con 0
+line aux 0
+line vty 0 4
+ login
+ transport input none
+!
+no scheduler allocate
+!
+end
+
+HQ-SERVER#show ip int brief
+Interface                  IP-Address      OK? Method Status                Protocol
+GigabitEthernet0/0         192.168.25.5    YES manual up                    up  
+GigabitEthernet0/1         192.168.35.5    YES manual up                    up  
+GigabitEthernet0/2         192.168.45.5    YES manual up                    up  
+GigabitEthernet0/3         unassigned      YES unset  up                    up  
+Loopback1                  10.0.0.1        YES manual up                    up  
+
+HQ-SERVER#show ip eigrp neighbors
+EIGRP-IPv4 Neighbors for AS(10)
+H   Address                 Interface              Hold Uptime   SRTT   RTO  Q  Seq
+                                                   (sec)         (ms)       Cnt Num
+2   192.168.45.4            Gi0/2                    11 00:49:04    9   100  0  10
+1   192.168.35.3            Gi0/1                    11 00:49:19    6   100  0  13
+0   192.168.25.2            Gi0/0                    13 00:49:32    5   100  0  17
+
+HQ-SERVER#show ip route eigrp
+Codes: L - local, C - connected, S - static, R - RIP, M - mobile, B - BGP
+       D - EIGRP, EX - EIGRP external, O - OSPF, IA - OSPF inter area
+       N1 - OSPF NSSA external type 1, N2 - OSPF NSSA external type 2
+       E1 - OSPF external type 1, E2 - OSPF external type 2
+       i - IS-IS, su - IS-IS summary, L1 - IS-IS level-1, L2 - IS-IS level-2
+       ia - IS-IS inter area, * - candidate default, U - per-user static route
+       o - ODR, P - periodic downloaded static route, H - NHRP, l - LISP
+       a - application route
+       + - replicated route, % - next hop override, p - overrides from PfR
+
+Gateway of last resort is not set
+
+D     192.168.12.0/24
+           [90/4778752] via 192.168.25.2, 00:50:02, GigabitEthernet0/0
+D     192.168.13.0/24 [90/3072] via 192.168.35.3, 00:50:02, GigabitEthernet0/1
+D     192.168.14.0/24
+           [90/11520256] via 192.168.45.4, 00:49:47, GigabitEthernet0/2
+
+HQ-SERVER#show ip eigrp topology
+EIGRP-IPv4 Topology Table for AS(10)/ID(10.0.0.1)
+Codes: P - Passive, A - Active, U - Update, Q - Query, R - Reply,
+       r - reply Status, s - sia Status
+
+P 192.168.25.0/24, 1 successors, FD is 2816
+        via Connected, GigabitEthernet0/0
+P 192.168.35.0/24, 1 successors, FD is 2816
+        via Connected, GigabitEthernet0/1
+P 192.168.12.0/24, 1 successors, FD is 4778752
+        via 192.168.25.2 (4778752/4778496), GigabitEthernet0/0
+P 192.168.45.0/24, 1 successors, FD is 2816
+        via Connected, GigabitEthernet0/2
+P 10.0.0.0/24, 1 successors, FD is 128256
+        via Connected, Loopback1
+P 192.168.13.0/24, 1 successors, FD is 3072
+        via 192.168.35.3 (3072/2816), GigabitEthernet0/1
+P 192.168.14.0/24, 1 successors, FD is 11520256
+        via 192.168.45.4 (11520256/11520000), GigabitEthernet0/2
+
+
+
